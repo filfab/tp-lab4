@@ -1,0 +1,133 @@
+<diagram program="umletino" version="15.1"><zoom_level>4</zoom_level><help_text>Space for diagram notes+</help_text><element><id>UMLClass</id><coordinates><x>284</x><y>364</y><w>84</w><h>76</h></coordinates><panel_attributes>ClientHandler
+--
+- socket : Socket
+- player : Player
+--
++ run()
++ sendMessage()
++ receiveMessage()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>284</x><y>248</y><w>84</w><h>76</h></coordinates><panel_attributes>GameSession
+--
+- game : Game
+- clients : List&lt;ClientHandlers&gt;
+--
++ addPlayer()
++ processMove()
++ broadcast()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>464</x><y>244</y><w>84</w><h>76</h></coordinates><panel_attributes>Game
+--
+- board : Board
+- currentPlayer : Player
+- status : GameStatus
+--
++ makeMove(Move) : bool
++ getBoard()
++ switchTurn()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>464</x><y>408</y><w>84</w><h>76</h></coordinates><panel_attributes>Player
+--
+- name : String
+- color : PlayerColor
+--
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>716</x><y>408</y><w>84</w><h>76</h></coordinates><panel_attributes>Move
+--
++ from : Position
++ to : Position
+--
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>588</x><y>408</y><w>84</w><h>76</h></coordinates><panel_attributes>Board
+--
+- fields : Fields[][]
+--
++ initialize()
++ getField()
++ movePiece()
++ removePiece()
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>588</x><y>512</y><w>84</w><h>76</h></coordinates><panel_attributes>Field
+--
+- position Position
+- piece Piece
+--
++ getPosition()
++ getPiece()
++ setPiece()
++ isEmpty() : bool
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>588</x><y>616</y><w>84</w><h>76</h></coordinates><panel_attributes>Piece
+--
+- color PlayerColor
+--
++ getColor()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>464</x><y>512</y><w>84</w><h>76</h></coordinates><panel_attributes>&lt;&lt;Enum&gt;&gt;
+PlayerColor
+--
+WHITE
+BLACK
+--
++ opposite() : PlayerColor
++ forwardDirection()
++ protocolCode()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>244</x><y>104</y><w>160</w><h>372</h></coordinates><panel_attributes>Server
+halign=left
+bg=blue
+transparency=80</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>428</x><y>216</y><w>296</w><h>128</h></coordinates><panel_attributes>Logic
+halign=left
+bg=green
+transparency=80</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>128</x><y>508</y><w>268</w><h>276</h></coordinates><panel_attributes>Client
+halign=left
+bg=yellow
+transparency=80</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>428</x><y>372</y><w>420</w><h>368</h></coordinates><panel_attributes>Model
+halign=left
+bg=red
+transparency=80</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>156</x><y>588</y><w>84</w><h>76</h></coordinates><panel_attributes>GameClient
+--
+--
++ main()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>284</x><y>540</y><w>84</w><h>76</h></coordinates><panel_attributes>NetworkClient
+--
+- socket : Socket
+--
++ sendMove(Move)
++ readMessage()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>284</x><y>656</y><w>84</w><h>76</h></coordinates><panel_attributes>ConsoleUI
+--
+- client NetworkClient
+- running bool
+--
++ start()
+- listen()
+- handleServerMessage()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>624</x><y>480</y><w>16</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=64</panel_attributes><additional_attributes>10;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>624</x><y>584</y><w>12</w><h>40</h></coordinates><panel_attributes>lt=&lt;-
+</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>716</x><y>512</y><w>84</w><h>76</h></coordinates><panel_attributes>Position
+--
++ row : int
++ column : int
+--
++ fromNotation(String)
++ toNotation() : String
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>668</x><y>544</y><w>56</w><h>16</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;20;120;20</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>480</y><w>12</w><h>40</h></coordinates><panel_attributes>lt=-
+</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>500</x><y>480</y><w>12</w><h>40</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>608</x><y>244</y><w>84</w><h>76</h></coordinates><panel_attributes>MoveValidator
+--
+--
++ validate(Game, Move) : bool
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>648</x><y>316</y><w>116</w><h>100</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>270;230;270;100;10;100;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>276</y><w>72</w><h>16</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=1</panel_attributes><additional_attributes>10;10;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>520</x><y>316</y><w>120</w><h>100</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=1</panel_attributes><additional_attributes>10;10;10;100;270;100;270;230</additional_attributes></element><element><id>Relation</id><coordinates><x>364</x><y>276</y><w>108</w><h>12</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;250;10</additional_attributes></element><element><id>Relation</id><coordinates><x>292</x><y>612</y><w>44</w><h>52</h></coordinates><panel_attributes>lt=-
+outputs on v</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>236</x><y>624</y><w>128</w><h>12</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;300;10</additional_attributes></element><element><id>Relation</id><coordinates><x>324</x><y>436</y><w>36</w><h>112</h></coordinates><panel_attributes>lt=-
+m1=1
+m2=1
+connects to</panel_attributes><additional_attributes>10;10;10;260</additional_attributes></element><element><id>Relation</id><coordinates><x>488</x><y>316</y><w>28</w><h>100</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=2</panel_attributes><additional_attributes>10;10;10;100;40;100;40;230</additional_attributes></element><element><id>UMLClass</id><coordinates><x>284</x><y>132</y><w>84</w><h>76</h></coordinates><panel_attributes>GameServer
+--
+- port : int
+- sessions : List&lt;GameSession&gt;
+--
++ start()
++ acceptConnections()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>500</x><y>584</y><w>96</w><h>80</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;10;180;220;180</additional_attributes></element><element><id>Relation</id><coordinates><x>324</x><y>320</y><w>56</w><h>52</h></coordinates><panel_attributes>lt=-
+m1=2
+m2=1
+talks to client via &gt;</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>324</x><y>204</y><w>28</w><h>52</h></coordinates><panel_attributes>lt=-
+m1=0..*
+m2=1
+hosts &gt;</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>352</x><y>612</y><w>40</w><h>52</h></coordinates><panel_attributes>lt=-
+inputs via ^</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element></diagram>
